@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.pth
+*.pt
+*.dat
+*.log
+*.bak
+.DS_Store
+.vscode/
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+env/
+*.zip
+*.tgz
+.coverage
+.pytest_cache/
+.ruff_cache/
+
+# machine-specific paths (see configs/paths.env.example)
+configs/paths.env
+v1_models/

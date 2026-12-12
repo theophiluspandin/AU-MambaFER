@@ -1,0 +1,53 @@
+# Published numbers checked by scripts/reproduce.py. Paths are relative to FER_ROOT.
+# protocol: A = selection on validation, test once; B = no selection (last epoch or last-5 mean);
+#           C = legacy, epoch selected on the evaluation fold.
+# source kinds: v1_history (history.json per fold), v1_final_test (final_test.json per fold),
+#               registry (runs/registry.csv rows matching `where`).
+# reduce: best | last | last5 (per fold), then the mean over folds. Values in percent.
+
+tolerance:
+  # Recomputing from the same logs must reproduce the printed value: one unit of its last digit
+  # (0.01 for 44.32, 0.1 for 57.9). The looser limits apply to retraining, not to this script.
+  log_recompute: last_digit
+  retrain_same_hardware: 0.5   # pp, same checkpoint recipe and seed
+  retrain_cross_hardware: 1.0  # pp
+
+tables:
+  - table: tab:dfew / tab:kablation / tab:selection
+    rows:
+      - {name: DFEW K=1 UAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K1/Fold */history.json", metric: val_uar, reduce: best, published: 68.43}
+      - {name: DFEW K=1 WAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K1/Fold */history.json", metric: val_war, reduce: best, published: 76.43}
+      - {name: DFEW K=2 UAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K2/Fold */history.json", metric: val_uar, reduce: best, published: 67.36}
+      - {name: DFEW K=3 UAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K3/Fold */history.json", metric: val_uar, reduce: best, published: 67.40}
+      - {name: DFEW K=5 UAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K5/Fold */history.json", metric: val_uar, reduce: best, published: 67.44}
+      - {name: DFEW K=5 WAR, protocol: C, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K5/Fold */history.json", metric: val_war, reduce: best, published: 76.11}
+      - {name: DFEW K=1 UAR last, protocol: B, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K1/Fold */history.json", metric: val_uar, reduce: last, published: 63.32}
+      - {name: DFEW K=1 UAR last-5, protocol: B, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K1/Fold */history.json", metric: val_uar, reduce: last5, published: 63.29}
+      - {name: DFEW K=1 WAR last, protocol: B, kind: v1_history, glob: "archive/thesis_v1_runs/AU-MambaFER/Full_K1/Fold */history.json", metric: val_war, reduce: last, published: 74.27}
+  - table: tab:ferv / tab:selection
+    rows:
+      - {name: FERV39K UAR, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/OUTPUT_FERV39K/*/history.json", metric: val_uar, reduce: best, published: 46.39}
+      - {name: FERV39K WAR, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/OUTPUT_FERV39K/*/history.json", metric: val_war, reduce: best, published: 55.69}
+      - {name: FERV39K UAR last, protocol: B, kind: v1_history, glob: "archive/v1_drive_mirror/OUTPUT_FERV39K/*/history.json", metric: val_uar, reduce: last, published: 43.38}
+  - table: tab:mafw / tab:selection
+    rows:
+      - {name: MAFW UAR, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/OUTPUT_MAFW/*/history.json", metric: val_uar, reduce: best, published: 44.32}
+      - {name: MAFW UAR last, protocol: B, kind: v1_history, glob: "archive/v1_drive_mirror/OUTPUT_MAFW/*/history.json", metric: val_uar, reduce: last, published: 39.51}
+  - table: tab:component
+    rows:
+      - {name: Full UAR best, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*lora_r16_fold[1-5]_*/history.json", metric: val_uar, reduce: best, published: 67.82}
+      - {name: Full UAR last, protocol: B, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*lora_r16_fold[1-5]_*/history.json", metric: val_uar, reduce: last, published: 66.69}
+      - {name: w/o AU UAR best, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*_r16_noAU_fold*/history.json", metric: val_uar, reduce: best, published: 67.96}
+      - {name: w/o SSM UAR best, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*_r16_noMamba_fold*/history.json", metric: val_uar, reduce: best, published: 70.05}
+      - {name: w/o SSM UAR last, protocol: B, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*_r16_noMamba_fold*/history.json", metric: val_uar, reduce: last, published: 68.72}
+      - {name: w/o both UAR best, protocol: C, kind: v1_history, glob: "archive/v1_drive_mirror/output_FER_DFEW_K3_ABLATION/*_noMamba_noAU_fold*/history.json", metric: val_uar, reduce: best, published: 68.98}
+  - table: tab:labdata
+    rows:
+      - {name: eNTERFACE05 v1 UAR, protocol: A, kind: v1_final_test, glob: "runs/enterface05/v1_reference/v1-thesis/fold*/final_test.json", checkpoint: uar, metric: uar, published: 57.9}
+      - {name: eNTERFACE05 v1 WAR, protocol: A, kind: v1_final_test, glob: "runs/enterface05/v1_reference/v1-thesis/fold*/final_test.json", checkpoint: war, metric: war, published: 57.9}
+      - {name: eNTERFACE05 v1 macro-F1, protocol: A, kind: v1_final_test, glob: "runs/enterface05/v1_reference/v1-thesis/fold*/final_test.json", checkpoint: uar, metric: macro_f1, published: 58.2}
+  - table: v2 runs (not in the paper)
+    rows:
+      - {name: eNTERFACE05 v2 R2 test UAR, protocol: A, kind: registry, where: {dataset: enterface05, stage: sweep-r2-R2}, metric: test_uar, published: null}
+      - {name: DFEW v2 final test UAR (folds 1-2), protocol: A, kind: registry, where: {dataset: dfew, stage: final}, metric: test_uar, published: null}
+      - {name: DFEW v2 Phase 1 selected val UAR (8 runs), protocol: A, kind: registry, where: {dataset: dfew, stage: phase1, status: trained}, metric: val_uar, published: null}

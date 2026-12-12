@@ -1,0 +1,13 @@
+# Phase 2 P2-A row (doc 14 §3, D41 W1): C0 + AU blendshape stream, sequence model = transformer.
+# Same width and depth for every kind; the stream trains in the optimizer's "other" group.
+_base_: ../phase1/C0.yaml
+model:
+  au_stream:
+    enabled: true
+    kind: transformer
+    seq_len: 64  # T_au, uniformly spaced over the whole clip (doc 14: 16/32/64/128 sweep)
+    d_au: 128
+    layers: 2
+    dropout: 0.1
+    ffn_mult: 2  # 0.682 M params vs Mamba 0.634 M (+7.6 %): any Mamba advantage is not from size
+    max_len: 128  # covers the T_au sweep up to 128

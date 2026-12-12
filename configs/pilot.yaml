@@ -1,0 +1,41 @@
+# Wave-1 pilot: PLANS/DECISIONS.md "Consequences" for S2. S6 freezes final.yaml = this file.
+# Every key below overrides a thesis-text value from base.yaml; the comment names the decision.
+_base_: base.yaml
+
+data:
+  face_crop: true  # D3
+  normalization: clip  # D3, fixes C15: OpenAI CLIP mean / std
+  augment:
+    geometric: clip  # D3, fixes C16: one draw per clip, applied to all T frames
+    photometric: per_frame  # D3
+
+model:
+  dropout:  # D22 (amends D9): sweep round 2 winner R2, main rate 0.4 with the ¶229 ratios
+    proj: 0.2
+    temporal: 0.4
+    head_in: 0.4
+    head_hidden: 0.2
+  temporal:
+    mode: asymmetric  # D4: fixed for every run; no symmetric re-run
+  anchor_head:
+    nudge_target: norm_preserving  # D12b: Eq. 3.31 as printed collapses the prototypes (S3b smoke)
+
+loss:
+  geo_scale: inv_num_classes_sq  # D5/D5b: Frobenius sum (Eq. 3.41), λ_geo = 0.5 / C^2
+
+imbalance:
+  policy: data_driven  # D8: compound strategy only for classes < 0.6 x median train count
+  minority: []
+
+optim:  # D7b/D20: eNTERFACE05 sweep round 1 winner P2 (= thesis-v1 DFEW main recipe), validation only
+  lr: 1.0e-4  # LoRA factors of the backbone
+  other_lr: 5.0e-5  # Mamba, anchor head, projections
+
+schedule:
+  warmup_unit: step  # D7: per-step warm-up over 3 epochs to the optim rates, cosine to min_lr
+
+dataset_overrides:  # prototypes per class K; DFEW keeps its provided 224x224 face clips
+  dfew: {data: {face_crop: false}}  # D28: no re-crop (doc 05 §3, = thesis-v1 input)
+  enterface05: {model: {anchor_head: {num_prototypes: 3}}}
+  cremad: {model: {anchor_head: {num_prototypes: 3}}}
+  meld: {model: {anchor_head: {num_prototypes: 1}}}

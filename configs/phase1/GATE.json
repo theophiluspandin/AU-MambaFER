@@ -1,0 +1,50 @@
+{
+ "locked": "2026-11-05, written before any Phase 1 run; edited only by a new commit and a new frozen worktree",
+ "run": {
+  "config": "C0",
+  "seed": 42,
+  "fold": 1
+ },
+ "split": "dfew_official_folds_val22_seed42.json",
+ "scope": "validation split only (val22); the test fold is not read by the gate or by the queue",
+ "metric": "select_uar of the selected epoch, in percent: rule 7.1, trailing 3-epoch mean of EMA validation UAR (train.select_window = 3)",
+ "reference": {
+  "value_pct": 62.78,
+  "what": "thesis-v1 K=1 DFEW fold 1, clean (no checkpoint selection): UAR averaged over the last 5 epochs",
+  "source": "/tmp/fer-audit/nosel_by_fold.tsv, row 'DFEW K=1 (resep utama)' fold 1, column UAR_last5",
+  "source_sha256": "430bf028b141e9ed9210dbd4bfd2742ea4d3072ca16fd3b5525647781c6e4d03",
+  "also_in_file_not_used": {
+   "UAR_last": 62.96,
+   "UAR_best_selected_on_test_fold": 69.34
+  }
+ },
+ "tolerance_pp": 1.26,
+ "tolerance_source": "max minus min of UAR_last5 over the three v1 reruns runs/trace_v1/K1_fold1_seed{42,43,44} (12 epochs each, same statistic as the reference)",
+ "tolerance_inputs": {
+  "42": {
+   "file": "runs/trace_v1/K1_fold1_seed42/out/vit_large_patch14_clip_focal_minboost5x_lora_r16_fold1_03112026_113550/history.json",
+   "sha256": "af11dfb0552fd3e8ded20218d21467b13485b70e2539a2624ff2d41d6c73af36",
+   "epochs": 12,
+   "uar_last5_pct": 64.71
+  },
+  "43": {
+   "file": "runs/trace_v1/K1_fold1_seed43/out/vit_large_patch14_clip_focal_minboost5x_lora_r16_fold1_03112026_231414/history.json",
+   "sha256": "0201344397056d6ec67c28664ab2c2b9b2c6fd756cc7c2c26057b314cbc19465",
+   "epochs": 12,
+   "uar_last5_pct": 64.55
+  },
+  "44": {
+   "file": "runs/trace_v1/K1_fold1_seed44/out/vit_large_patch14_clip_focal_minboost5x_lora_r16_fold1_04112026_015524/history.json",
+   "sha256": "e8d1664d00040b00f337d6f2e9fb0b3315bcf0b29b7320241624cc04c6b44217",
+   "epochs": 12,
+   "uar_last5_pct": 63.45
+  }
+ },
+ "threshold_pct": 61.52,
+ "rule": "PASS if select_uar(C0 asymmetric, seed 42) * 100 >= threshold_pct, else FAIL. After this one run the queue always stops and waits for the owner; a FAIL is stored and recorded, never deleted.",
+ "caveats": [
+  "The v1 reference is measured on the fold-1 TEST clips; the v2 value is measured on the val22 clips (22 percent of the training part of fold 1). Same fold, different clips, so this is a plausibility gate, not a like-for-like comparison.",
+  "v2 picks the maximum over epochs of a 3-epoch window mean on val22 (winner's curse, c2_plan rule 7.1 evidence: 3.8 pp optimism); the v1 reference is not selected. A PASS is therefore weak evidence, a FAIL is strong evidence.",
+  "v1 used the x5 minority oversampler (sampler_boost 5) and the symmetric temporal fusion; v2 C0 uses sampler_boost 1 and the asymmetric fusion. The tolerance is the seed spread of 12-epoch v1 reruns, not of the 20-epoch reference."
+ ]
+}

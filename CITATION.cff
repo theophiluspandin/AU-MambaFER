@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "AU-MambaFER"
+type: software
+license: MIT
+repository-code: "https://github.com/theophiluspandin/AU-MambaFER"
+url: "https://au-mambafer.tail749a31.ts.net"
+authors:
+  - family-names: Pandin
+    given-names: Theophilus Ezra Nugroho
+  - family-names: Hsieh
+    given-names: Yi-Zeng
+preferred-citation:
+  type: article
+  title: "AU-MambaFER: Anatomically Grounded Prototypes with Mamba Temporal Modeling for Imbalanced Dynamic Facial Expression Recognition"
+  authors:
+    - family-names: Pandin
+      given-names: Theophilus Ezra Nugroho
+    - family-names: Hsieh
+      given-names: Yi-Zeng
+  year: 2026
+  status: submitted
+references:
+  - type: thesis
+    thesis-type: "Master's thesis"
+    title: "AU-MambaFER: Action Unit-Guided Prototype Anchors with Mamba State Space Models for Dynamic Facial Expression Recognition in the Wild"
+    authors:
+      - family-names: Pandin
+        given-names: Theophilus Ezra Nugroho
+    institution:
+      name: "National Taiwan University of Science and Technology"
+    year: 2026
+    month: 6

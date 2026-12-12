@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aumambafer"
+version = "2.0.0.dev0"
+description = "AU-MambaFER: FACS action-unit prototypes and Mamba temporal modelling for dynamic facial expression recognition"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "timm>=0.9.16",
+    "numpy",
+    "pyyaml",
+    "pandas",
+    "scikit-learn",
+    "opencv-python",
+    "albumentations>=2.0",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+mamba = ["mamba-ssm>=2.2"]  # scan: cuda (reference kernel, ablation A8)
+face = ["mediapipe>=0.10"]  # face crop when building caches and in inference
+dev = ["pytest>=8", "pytest-cov", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["aumambafer*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    # The 3 thesis-v1 ablation scripts that hard-code old absolute paths; tools/ replaces them.
+    "ablation/train_AUmobilemamba_DFEW_ablation.py",
+    "ablation/train_AUmobilemamba_FERV39K_ablation.py",
+    "ablation/train_AUmobilemamba_MAFW_ablation.py",
+    # Paper figure scripts, kept as run.
+    "tools/figures",
+    "notebooks",
+    "scripts",
+    "train",
+]
+
+[tool.ruff.lint]
+# BLE001, E722 (in E) and S110: no silent fallback around imports or model construction (C2 plan 8)
+select = ["E", "F", "I", "B", "UP", "SIM", "BLE001", "S110"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    # The thesis-v1 ablation scripts that hard-code old absolute paths (see [tool.ruff]).
+    "--ignore-glob=*/ablation/train_AUmobilemamba_*_ablation.py",
+]
+markers = [
+    "gpu: needs a CUDA GPU (excluded in CI)",
+    "slow: takes more than ~30 s (excluded in CI)",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+# Paper figure scripts, kept as run (also excluded from ruff).
+extend-exclude = "tools/figures"

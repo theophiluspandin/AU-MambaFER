@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU torch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.0 torchvision==0.24.0
+          pip install -r requirements-ci.txt
+      - name: Lint
+        run: |
+          ruff check .
+          black --check -l 100 aumambafer tests tools serving scripts/reproduce.py
+      - name: Tests (CPU)
+        run: pytest -m "not gpu and not slow"
+      - name: No file above 5 MB
+        run: |
+          big=$(git ls-files -z | xargs -0 du -b | awk '$1 > 5242880 {print $2}')
+          if [ -n "$big" ]; then echo "$big"; exit 1; fi

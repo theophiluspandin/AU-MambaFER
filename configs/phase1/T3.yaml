@@ -1,0 +1,10 @@
+# Phase 1 T3: thesis-v1 SSM + LN + dropout
+_base_: phase1_base.yaml
+optim:
+  temporal_lr: 5.0e-05
+telemetry:
+  every: 50
+  probe_every: 500
+model:
+  temporal:
+    scan: simple_v1

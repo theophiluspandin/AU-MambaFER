@@ -1,0 +1,129 @@
+# AU-MambaFER v2: shared defaults inherited by every experiment config.
+#
+# Model, loss and data values follow the thesis Chapter 3 text (decision D2; Table 3-4 and the cited
+# equations). Engine values follow PLANS/00 §3.2 (fixes C9, C10, C18).
+# Keys that a DECISIONS.md row changes keep their thesis-text value here and are overridden in
+# pilot.yaml, so `diff base.yaml pilot.yaml` lists every deviation from the thesis text.
+# Train from pilot.yaml / final.yaml, not from this file.
+
+data:
+  name: dfew
+  num_frames: 16  # T, uniform sampling (Eq. 3.2)
+  image_size: 224
+  face_crop: false  # no face-crop step in the thesis pipeline (DFEW/FERV39K ship face crops; Ch. 4)
+  normalization: imagenet  # ¶210 (see NORM_STATS)
+  limit_train: null  # smoke test only (stage ending in -smoke): number of train clips
+  limit_val: null  # smoke test only: number of validation clips
+  shuffle_train_labels: null  # int seed = label-shuffle control: train labels permuted, val true
+  augment:
+    # geometric: h-flip p=.5, shift-scale-rotate (10 %, 20 %, ±20°) p=.5
+    # photometric: brightness-contrast | HSV p=.5, Gaussian noise | blur | motion blur p=.3
+    # occlusion: CoarseDropout <= 6 holes of 40 px p=.3
+    geometric: per_frame  # ¶210: each frame draws its own parameters
+    photometric: per_frame
+    occlusion: per_frame  # ¶210; D3 covers the geometric group only (D16)
+
+model:
+  backbone:
+    name: vit_large_patch14_clip_224.openai
+    pretrained: true
+    grad_checkpointing: true  # true = all 24 blocks, false = none, n = the first n blocks
+    timm_kwargs: {}
+  lora:
+    r: 16
+    alpha: 32
+    targets: [attn.qkv, attn.proj, mlp.fc1, mlp.fc2]  # all 24 blocks
+  d_model: 512
+  dropout:  # Table 3-4 main rate 0.50: Mamba 0.5 (¶235), head 0.5 / 0.25 (¶327), projection = half
+    proj: 0.25
+    temporal: 0.5
+    head_in: 0.5
+    head_hidden: 0.25
+  temporal:
+    mode: symmetric  # §3.4; the asymmetric fusion (§3.5) is optional in the thesis text
+    mamba_layers: 3
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    transformer_layers: 2  # asymmetric anchor stream
+    heads: 8
+    ffn_mult: 4
+    scan: torch  # PLANS/00 §7 default; cuda = mamba_ssm kernel (A8); simple_v1 = thesis-v1 SSM port
+    dt_scale: null  # simple_v1 only: step-size factor (null = v1's 0.1)
+    res_gain: 1.0  # constant on the mixer branch of each block (1 = original)
+    init: default  # default | alt (Mamba-style A, unit-gain out_proj; Phase 0.5 G4/G8)
+  anchor_head:
+    enabled: true  # false = "no anchor head" ablation (D6b)
+    au_prior: true  # false = "no AU prior" ablation: free anchors, no geometry / AU-KL (D6a)
+    au_init: au  # au | random (Phase 1 A4: random composition init, AU losses keep their targets)
+    num_prototypes: 3  # K: onset / mid / apex
+    au_names: [AU1, AU2, AU4, AU5, AU6, AU7, AU9, AU10, AU12, AU15, AU17, AU20, AU23, AU24, AU25, AU26, AU27]
+    au_table: {}  # extra or replaced class -> AU sets on top of Table 3-3
+    comp_offset: 0.1  # W_comp = K_AU + 0.1 (Eq. 3.23)
+    residual_std: 0.01
+    ema_momentum: 0.05  # m (Eq. 3.30)
+    nudge: 0.10  # δ (Eq. 3.31)
+    nudge_target: printed  # D12: Ê as stored (Eq. 3.31); normalized (¶286); norm_preserving
+    tau_init: 0.07
+    tau_min: 0.03
+    tau_max: 0.30
+
+loss:
+  lambda: {align: 1.5, temp: 0.5, geo: 0.5, au: 0.3, apex: 0.2, div: 0.1}  # Eq. 3.37
+  geo_scale: none  # Eq. 3.41 with λ_geo = 0.5 as printed
+  label_smoothing: 0.0  # D17: ε of the classification term; the thesis text has none
+
+imbalance:  # §3.12 compound strategy
+  policy: named  # ¶338-339: always on for the classes below
+  minority: [disgust, fear]
+  minority_ratio: 0.6  # policy data_driven only
+  sampler_boost: 5.0  # M
+  alpha_boost: 1.5
+  focal_gamma: 1.5
+  cb_beta: 0.9999
+
+optim:  # AdamW (¶346)
+  lr: 1.2e-5  # LoRA factors of the backbone
+  other_lr: null  # D7b: Mamba, anchor head, projections; null = lr (one rate for all)
+  betas: [0.9, 0.999]
+  weight_decay: 0.05
+  grad_clip: 1.0
+
+schedule:  # linear warm-up, then cosine (Eqs. 3.53-3.54)
+  warmup_epochs: 3
+  warmup_unit: epoch  # Eq. 3.53 updates once per epoch
+  min_lr: 1.0e-6
+
+train:
+  epochs: 60
+  batch_size: 8
+  precision: bf16  # PLANS/00 §3.2; scan, logsumexp and losses run in fp32
+  model_ema: {decay: 0.9995, warmup: true}  # warm-up fixes C10
+  num_workers: 8
+  eval_batch_size: 16
+  select_window: 1  # epochs in the trailing mean of the selection metric; 3 = rule 7.1 (needs checkpoints: [uar])
+  select_on: ema  # validation and the saved checkpoint use the EMA weights (¶343-344)
+  checkpoints: [uar, war]  # ¶354: best_uar.pt and best_war.pt, each chosen on validation (D14)
+  early_stop:  # ¶351-353, computed on validation data only
+    criteria: [uar, war]  # patience restarts when either improves (minority recall: optional, off)
+    patience: 15
+    min_delta: 0.0005
+    plateau: {after: 10, epochs: 8, loss_delta: 0.001}  # val loss and UAR both stalled
+    jump: {after: 10, epochs: 3, rise: 0.2, drop: 0.02}  # val loss +20 %/epoch, UAR 2 pt below best
+
+dataset_overrides:  # dataset facts; every dataset sets its class list (label order) here
+  dfew:
+    data:
+      classes: [happy, sad, neutral, angry, surprise, disgust, fear]  # DFEW label order (¶330)
+  enterface05:
+    data:
+      classes: [happy, sad, angry, surprise, disgust, fear]  # DFEW order without Neutral (PLANS/01 §2.2)
+  ravdess:
+    data:
+      classes: [neutral, calm, happy, sad, angry, fear, disgust, surprise]  # RAVDESS codes 01-08 (V-D1: 8 classes)
+  cremad:
+    data:
+      classes: [happy, sad, neutral, angry, disgust, fear]  # PLANS/03 §5 (no Surprise in CREMA-D)
+  meld:
+    data:
+      classes: [happy, sad, neutral, angry, surprise, disgust, fear]  # PLANS/02 §1: DFEW order (joy = happy)

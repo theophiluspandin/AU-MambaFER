@@ -1,0 +1,10 @@
+# Phase 1 A4: random composition init, AU losses on
+_base_: phase1_base.yaml
+optim:
+  temporal_lr: 5.0e-05
+telemetry:
+  every: 50
+  probe_every: 500
+model:
+  anchor_head:
+    au_init: random

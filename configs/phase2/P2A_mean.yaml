@@ -1,0 +1,11 @@
+# Phase 2 P2-A row (doc 14 §3, D41 W1): C0 + AU blendshape stream, sequence model = mean.
+# Same width and depth for every kind; the stream trains in the optimizer's "other" group.
+_base_: ../phase1/C0.yaml
+model:
+  au_stream:
+    enabled: true
+    kind: mean
+    seq_len: 64  # T_au, uniformly spaced over the whole clip (doc 14: 16/32/64/128 sweep)
+    d_au: 128
+    layers: 2
+    dropout: 0.1

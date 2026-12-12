@@ -1,0 +1,35 @@
+{
+  "note": "Best AU-MambaFER v1 checkpoint per dataset (highest test WAR among the saved checkpoints). EMA weights. Files are read from DEMO_V1_DIR/<file>. DFEW, MAFW, and FERV39K kept the epoch with the best score on the test fold (v1 protocol, optimistic); CREMA-D, RAVDESS, and eNTERFACE'05 were selected on a validation split and tested once. The forward pass of serving/v1_models.py equals the training scripts' eval forward on all six checkpoints (max |logit difference| 0).",
+  "models": [
+    {
+      "id": "v1-dfew", "dataset": "DFEW", "file": "dfew.pth", "head": "au", "k": 1, "proj_gelu": false,
+      "classes": ["happy", "sad", "neutral", "angry", "surprise", "disgust", "fear"],
+      "run": "K=1, fold 1, epoch 5", "test_uar": 69.34, "test_war": 78.00, "selection": "test"
+    },
+    {
+      "id": "v1-mafw", "dataset": "MAFW", "file": "mafw.pth", "head": "au", "k": 3, "proj_gelu": false,
+      "classes": ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise", "contempt", "anxiety", "helplessness", "disappointment"],
+      "run": "K=3, fold 4, epoch 3", "test_uar": 50.18, "test_war": 62.88, "selection": "test"
+    },
+    {
+      "id": "v1-ferv39k", "dataset": "FERV39K", "file": "ferv39k.pth", "head": "learnable", "k": 1, "proj_gelu": false,
+      "classes": ["happy", "sad", "neutral", "angry", "surprise", "disgust", "fear"],
+      "run": "official split, epoch 6, learnable class anchors (March 2026)", "test_uar": 46.39, "test_war": 55.69, "selection": "test"
+    },
+    {
+      "id": "v1-cremad", "dataset": "CREMA-D", "file": "cremad.pth", "head": "au", "k": 3, "proj_gelu": true,
+      "classes": ["happy", "sad", "neutral", "angry", "disgust", "fear"],
+      "run": "K=3, fold 1, epoch 12", "test_uar": 77.18, "test_war": 77.23, "selection": "validation"
+    },
+    {
+      "id": "v1-ravdess", "dataset": "RAVDESS", "file": "ravdess.pth", "head": "au", "k": 3, "proj_gelu": true,
+      "classes": ["neutral", "calm", "happy", "sad", "angry", "fear", "disgust", "surprise"],
+      "run": "K=3, fold 3, epoch 13", "test_uar": 87.89, "test_war": 87.08, "selection": "validation"
+    },
+    {
+      "id": "v1-enterface05", "dataset": "eNTERFACE'05", "file": "enterface05.pth", "head": "au", "k": 3, "proj_gelu": true,
+      "classes": ["happy", "sad", "angry", "surprise", "disgust", "fear"],
+      "run": "K=3, fold 3, epoch 16", "test_uar": 63.33, "test_war": 63.33, "selection": "validation"
+    }
+  ]
+}

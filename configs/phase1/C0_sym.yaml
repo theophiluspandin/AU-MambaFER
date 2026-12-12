@@ -1,0 +1,10 @@
+# Phase 1 C0_sym: symmetric temporal fusion (E6 comparator of C0)
+_base_: phase1_base.yaml
+optim:
+  temporal_lr: 5.0e-05
+telemetry:
+  every: 50
+  probe_every: 500
+model:
+  temporal:
+    mode: symmetric

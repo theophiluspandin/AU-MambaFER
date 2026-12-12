@@ -1,0 +1,15 @@
+# Phase 1 base (c2_plan sections 6 and 7, locked 2026-11-03): final.yaml recipe, selection by the
+# UAR window mean over 3 epochs (rule 7.1), patience on the same metric, UAR is the only
+# selection criterion, validation from the 22 percent split (rule 7.2).
+# Every Phase 1 configuration inherits this file; tools/train.py refuses --stage phase1* otherwise.
+_base_: ../final.yaml
+
+model:
+  temporal:
+    mode: asymmetric  # explicit (2026-11-05): fusion of section 3.5 is the main model, not inherited by accident
+
+train:
+  select_window: 3
+  checkpoints: [uar]
+  early_stop:
+    criteria: [uar]

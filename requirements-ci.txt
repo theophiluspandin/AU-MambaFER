@@ -1,0 +1,18 @@
+# CPU test environment used by .github/workflows/ci.yml (torch is installed separately from
+# the PyTorch CPU index). Versions verified on 2026-11-09.
+timm==0.9.16
+numpy==1.26.4
+pyyaml
+pandas
+scikit-learn
+scipy
+opencv-python-headless
+albumentations==2.0.8
+safetensors
+matplotlib
+pytest>=8
+ruff==0.6.9
+black==24.10.0
+fastapi==0.115.6
+httpx==0.28.1
+python-multipart==0.0.20

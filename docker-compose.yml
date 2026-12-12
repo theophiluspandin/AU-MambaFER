@@ -1,0 +1,63 @@
+# docker compose build
+# FER_HOST_ROOT: folder with dataset/, cache/, runs/, archive/
+# HF_HOST_HOME: Hugging Face cache with the CLIP weights
+# CKPT_DIR: run folder whose config.yaml and best_uar.pt the demo serves (read-only)
+# V1_MODEL_DIR (optional): folder with the thesis-v1 checkpoints of serving/v1_models.json
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: aumambafer:latest
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+  shm_size: "8gb"
+  volumes:
+    - ${FER_HOST_ROOT:?set FER_HOST_ROOT to the FER folder}/dataset:/fer/dataset:ro
+    - ${FER_HOST_ROOT:?set FER_HOST_ROOT to the FER folder}/cache:/fer/cache
+    - ${FER_HOST_ROOT:?set FER_HOST_ROOT to the FER folder}/runs:/fer/runs
+    - ${FER_HOST_ROOT:?set FER_HOST_ROOT to the FER folder}/archive:/fer/archive:ro
+    - ${HF_HOST_HOME:?set HF_HOST_HOME to the Hugging Face cache}:/hf_home:ro
+
+services:
+  train:
+    <<: *common
+    profiles: ["train"]
+    command: ["python", "tools/train.py", "--help"]
+
+  eval:
+    <<: *common
+    profiles: ["eval"]
+    command: ["python", "scripts/reproduce.py"]
+
+  demo:
+    <<: *common
+    command: ["python", "-m", "uvicorn", "serving.app:app", "--host", "0.0.0.0", "--port", "8000", "--ws-max-size", "1048576", "--limit-concurrency", "64", "--timeout-keep-alive", "5"]
+    environment:
+      # CKPT_DIR is a run folder: its resolved config.yaml and selected checkpoint
+      DEMO_CHECKPOINT: /ckpt/${DEMO_CKPT_FILE:-best_uar.pt}
+      DEMO_CONFIG: /ckpt/config.yaml
+      DEMO_V1_DIR: /v1
+    volumes:
+      - ${HF_HOST_HOME:?set HF_HOST_HOME to the Hugging Face cache}:/hf_home:ro
+      - ${CKPT_DIR:?set CKPT_DIR to the checkpoint folder}:/ckpt:ro
+      # thesis-v1 model options; an empty folder leaves only the main model
+      - ${V1_MODEL_DIR:-./v1_models}:/v1:ro
+      # live web page: edits to serving/static/ are served on the next browser refresh
+      - ./serving/static:/fer/github/serving/static:ro
+      # MediaPipe Face Landmarker for the "Why this prediction?" AU regions (doc 15)
+      - ${FER_HOST_ROOT:?set FER_HOST_ROOT to the FER folder}/pretrained/mediapipe:/fer/pretrained/mediapipe:ro
+    ports:
+      - "127.0.0.1:8000:8000"   # local only; public access goes through the tunnel
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s

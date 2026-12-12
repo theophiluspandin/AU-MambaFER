@@ -1,0 +1,2228 @@
+{
+ "state_dict": {
+  "anchor_head.apex_attn.0.bias": [
+   128
+  ],
+  "anchor_head.apex_attn.0.weight": [
+   128,
+   512
+  ],
+  "anchor_head.apex_attn.2.bias": [
+   1
+  ],
+  "anchor_head.apex_attn.2.weight": [
+   1,
+   128
+  ],
+  "anchor_head.au_basis": [
+   17,
+   512
+  ],
+  "anchor_head.au_composition": [
+   7,
+   17
+  ],
+  "anchor_head.au_matrix": [
+   7,
+   17
+  ],
+  "anchor_head.ema_anchors": [
+   7,
+   3,
+   512
+  ],
+  "anchor_head.jaccard": [
+   7,
+   7
+  ],
+  "anchor_head.log_tau": [
+   7
+  ],
+  "anchor_head.pool_proj.0.bias": [
+   512
+  ],
+  "anchor_head.pool_proj.0.weight": [
+   512,
+   1024
+  ],
+  "anchor_head.pool_proj.2.bias": [
+   512
+  ],
+  "anchor_head.pool_proj.2.weight": [
+   512
+  ],
+  "anchor_head.residual": [
+   7,
+   3,
+   512
+  ],
+  "backbone.net.blocks.0.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.0.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.0.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.0.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.0.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.0.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.0.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.0.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.0.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.0.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.0.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.0.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.0.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.0.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.0.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.0.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.0.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.0.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.0.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.0.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.1.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.1.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.1.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.1.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.1.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.1.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.1.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.1.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.1.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.1.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.1.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.1.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.1.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.1.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.1.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.1.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.1.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.1.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.1.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.1.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.10.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.10.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.10.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.10.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.10.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.10.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.10.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.10.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.10.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.10.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.10.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.10.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.10.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.10.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.10.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.10.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.10.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.10.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.10.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.10.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.11.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.11.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.11.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.11.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.11.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.11.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.11.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.11.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.11.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.11.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.11.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.11.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.11.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.11.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.11.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.11.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.11.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.11.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.11.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.11.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.12.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.12.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.12.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.12.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.12.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.12.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.12.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.12.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.12.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.12.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.12.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.12.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.12.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.12.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.12.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.12.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.12.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.12.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.12.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.12.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.13.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.13.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.13.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.13.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.13.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.13.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.13.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.13.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.13.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.13.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.13.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.13.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.13.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.13.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.13.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.13.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.13.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.13.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.13.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.13.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.14.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.14.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.14.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.14.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.14.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.14.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.14.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.14.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.14.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.14.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.14.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.14.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.14.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.14.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.14.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.14.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.14.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.14.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.14.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.14.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.15.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.15.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.15.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.15.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.15.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.15.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.15.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.15.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.15.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.15.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.15.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.15.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.15.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.15.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.15.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.15.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.15.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.15.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.15.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.15.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.16.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.16.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.16.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.16.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.16.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.16.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.16.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.16.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.16.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.16.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.16.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.16.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.16.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.16.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.16.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.16.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.16.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.16.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.16.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.16.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.17.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.17.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.17.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.17.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.17.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.17.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.17.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.17.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.17.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.17.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.17.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.17.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.17.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.17.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.17.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.17.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.17.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.17.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.17.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.17.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.18.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.18.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.18.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.18.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.18.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.18.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.18.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.18.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.18.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.18.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.18.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.18.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.18.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.18.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.18.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.18.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.18.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.18.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.18.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.18.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.19.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.19.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.19.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.19.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.19.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.19.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.19.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.19.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.19.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.19.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.19.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.19.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.19.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.19.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.19.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.19.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.19.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.19.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.19.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.19.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.2.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.2.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.2.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.2.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.2.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.2.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.2.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.2.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.2.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.2.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.2.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.2.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.2.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.2.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.2.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.2.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.2.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.2.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.2.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.2.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.20.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.20.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.20.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.20.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.20.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.20.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.20.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.20.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.20.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.20.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.20.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.20.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.20.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.20.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.20.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.20.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.20.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.20.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.20.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.20.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.21.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.21.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.21.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.21.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.21.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.21.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.21.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.21.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.21.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.21.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.21.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.21.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.21.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.21.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.21.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.21.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.21.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.21.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.21.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.21.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.22.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.22.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.22.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.22.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.22.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.22.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.22.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.22.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.22.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.22.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.22.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.22.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.22.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.22.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.22.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.22.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.22.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.22.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.22.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.22.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.23.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.23.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.23.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.23.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.23.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.23.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.23.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.23.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.23.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.23.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.23.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.23.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.23.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.23.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.23.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.23.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.23.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.23.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.23.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.23.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.3.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.3.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.3.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.3.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.3.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.3.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.3.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.3.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.3.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.3.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.3.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.3.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.3.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.3.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.3.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.3.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.3.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.3.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.3.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.3.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.4.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.4.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.4.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.4.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.4.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.4.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.4.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.4.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.4.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.4.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.4.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.4.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.4.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.4.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.4.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.4.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.4.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.4.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.4.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.4.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.5.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.5.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.5.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.5.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.5.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.5.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.5.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.5.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.5.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.5.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.5.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.5.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.5.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.5.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.5.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.5.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.5.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.5.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.5.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.5.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.6.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.6.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.6.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.6.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.6.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.6.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.6.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.6.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.6.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.6.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.6.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.6.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.6.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.6.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.6.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.6.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.6.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.6.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.6.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.6.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.7.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.7.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.7.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.7.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.7.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.7.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.7.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.7.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.7.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.7.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.7.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.7.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.7.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.7.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.7.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.7.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.7.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.7.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.7.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.7.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.8.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.8.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.8.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.8.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.8.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.8.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.8.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.8.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.8.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.8.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.8.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.8.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.8.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.8.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.8.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.8.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.8.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.8.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.8.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.8.norm2.weight": [
+   1024
+  ],
+  "backbone.net.blocks.9.attn.proj.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.9.attn.proj.base.weight": [
+   1024,
+   1024
+  ],
+  "backbone.net.blocks.9.attn.proj.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.9.attn.proj.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.9.attn.qkv.base.bias": [
+   3072
+  ],
+  "backbone.net.blocks.9.attn.qkv.base.weight": [
+   3072,
+   1024
+  ],
+  "backbone.net.blocks.9.attn.qkv.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.9.attn.qkv.lora_B": [
+   3072,
+   16
+  ],
+  "backbone.net.blocks.9.mlp.fc1.base.bias": [
+   4096
+  ],
+  "backbone.net.blocks.9.mlp.fc1.base.weight": [
+   4096,
+   1024
+  ],
+  "backbone.net.blocks.9.mlp.fc1.lora_A": [
+   16,
+   1024
+  ],
+  "backbone.net.blocks.9.mlp.fc1.lora_B": [
+   4096,
+   16
+  ],
+  "backbone.net.blocks.9.mlp.fc2.base.bias": [
+   1024
+  ],
+  "backbone.net.blocks.9.mlp.fc2.base.weight": [
+   1024,
+   4096
+  ],
+  "backbone.net.blocks.9.mlp.fc2.lora_A": [
+   16,
+   4096
+  ],
+  "backbone.net.blocks.9.mlp.fc2.lora_B": [
+   1024,
+   16
+  ],
+  "backbone.net.blocks.9.norm1.bias": [
+   1024
+  ],
+  "backbone.net.blocks.9.norm1.weight": [
+   1024
+  ],
+  "backbone.net.blocks.9.norm2.bias": [
+   1024
+  ],
+  "backbone.net.blocks.9.norm2.weight": [
+   1024
+  ],
+  "backbone.net.cls_token": [
+   1,
+   1,
+   1024
+  ],
+  "backbone.net.norm.bias": [
+   1024
+  ],
+  "backbone.net.norm.weight": [
+   1024
+  ],
+  "backbone.net.norm_pre.bias": [
+   1024
+  ],
+  "backbone.net.norm_pre.weight": [
+   1024
+  ],
+  "backbone.net.patch_embed.proj.weight": [
+   1024,
+   3,
+   14,
+   14
+  ],
+  "backbone.net.pos_embed": [
+   1,
+   257,
+   1024
+  ],
+  "linear_head.1.bias": [
+   256
+  ],
+  "linear_head.1.weight": [
+   256,
+   512
+  ],
+  "linear_head.2.bias": [
+   256
+  ],
+  "linear_head.2.num_batches_tracked": [],
+  "linear_head.2.running_mean": [
+   256
+  ],
+  "linear_head.2.running_var": [
+   256
+  ],
+  "linear_head.2.weight": [
+   256
+  ],
+  "linear_head.5.bias": [
+   7
+  ],
+  "linear_head.5.weight": [
+   7,
+   256
+  ],
+  "proj.0.bias": [
+   512
+  ],
+  "proj.0.weight": [
+   512,
+   1024
+  ],
+  "proj.1.bias": [
+   512
+  ],
+  "proj.1.num_batches_tracked": [],
+  "proj.1.running_mean": [
+   512
+  ],
+  "proj.1.running_var": [
+   512
+  ],
+  "proj.1.weight": [
+   512
+  ],
+  "temporal.blocks.0.mixer.A_log": [
+   1024,
+   16
+  ],
+  "temporal.blocks.0.mixer.conv1d.bias": [
+   1024
+  ],
+  "temporal.blocks.0.mixer.conv1d.weight": [
+   1024,
+   1,
+   4
+  ],
+  "temporal.blocks.0.mixer.dt_proj.bias": [
+   1024
+  ],
+  "temporal.blocks.0.mixer.dt_proj.weight": [
+   1024,
+   32
+  ],
+  "temporal.blocks.0.mixer.in_proj.weight": [
+   2048,
+   512
+  ],
+  "temporal.blocks.0.mixer.out_proj.weight": [
+   512,
+   1024
+  ],
+  "temporal.blocks.0.mixer.x_proj.weight": [
+   64,
+   1024
+  ],
+  "temporal.blocks.0.norm.bias": [
+   512
+  ],
+  "temporal.blocks.0.norm.weight": [
+   512
+  ],
+  "temporal.blocks.1.mixer.A_log": [
+   1024,
+   16
+  ],
+  "temporal.blocks.1.mixer.conv1d.bias": [
+   1024
+  ],
+  "temporal.blocks.1.mixer.conv1d.weight": [
+   1024,
+   1,
+   4
+  ],
+  "temporal.blocks.1.mixer.dt_proj.bias": [
+   1024
+  ],
+  "temporal.blocks.1.mixer.dt_proj.weight": [
+   1024,
+   32
+  ],
+  "temporal.blocks.1.mixer.in_proj.weight": [
+   2048,
+   512
+  ],
+  "temporal.blocks.1.mixer.out_proj.weight": [
+   512,
+   1024
+  ],
+  "temporal.blocks.1.mixer.x_proj.weight": [
+   64,
+   1024
+  ],
+  "temporal.blocks.1.norm.bias": [
+   512
+  ],
+  "temporal.blocks.1.norm.weight": [
+   512
+  ],
+  "temporal.blocks.2.mixer.A_log": [
+   1024,
+   16
+  ],
+  "temporal.blocks.2.mixer.conv1d.bias": [
+   1024
+  ],
+  "temporal.blocks.2.mixer.conv1d.weight": [
+   1024,
+   1,
+   4
+  ],
+  "temporal.blocks.2.mixer.dt_proj.bias": [
+   1024
+  ],
+  "temporal.blocks.2.mixer.dt_proj.weight": [
+   1024,
+   32
+  ],
+  "temporal.blocks.2.mixer.in_proj.weight": [
+   2048,
+   512
+  ],
+  "temporal.blocks.2.mixer.out_proj.weight": [
+   512,
+   1024
+  ],
+  "temporal.blocks.2.mixer.x_proj.weight": [
+   64,
+   1024
+  ],
+  "temporal.blocks.2.norm.bias": [
+   512
+  ],
+  "temporal.blocks.2.norm.weight": [
+   512
+  ],
+  "temporal.visual_norm.bias": [
+   512
+  ],
+  "temporal.visual_norm.weight": [
+   512
+  ]
+ },
+ "trainable": [
+  "anchor_head.apex_attn.0.bias",
+  "anchor_head.apex_attn.0.weight",
+  "anchor_head.apex_attn.2.bias",
+  "anchor_head.apex_attn.2.weight",
+  "anchor_head.au_basis",
+  "anchor_head.au_composition",
+  "anchor_head.log_tau",
+  "anchor_head.pool_proj.0.bias",
+  "anchor_head.pool_proj.0.weight",
+  "anchor_head.pool_proj.2.bias",
+  "anchor_head.pool_proj.2.weight",
+  "anchor_head.residual",
+  "backbone.net.blocks.0.attn.proj.lora_A",
+  "backbone.net.blocks.0.attn.proj.lora_B",
+  "backbone.net.blocks.0.attn.qkv.lora_A",
+  "backbone.net.blocks.0.attn.qkv.lora_B",
+  "backbone.net.blocks.0.mlp.fc1.lora_A",
+  "backbone.net.blocks.0.mlp.fc1.lora_B",
+  "backbone.net.blocks.0.mlp.fc2.lora_A",
+  "backbone.net.blocks.0.mlp.fc2.lora_B",
+  "backbone.net.blocks.1.attn.proj.lora_A",
+  "backbone.net.blocks.1.attn.proj.lora_B",
+  "backbone.net.blocks.1.attn.qkv.lora_A",
+  "backbone.net.blocks.1.attn.qkv.lora_B",
+  "backbone.net.blocks.1.mlp.fc1.lora_A",
+  "backbone.net.blocks.1.mlp.fc1.lora_B",
+  "backbone.net.blocks.1.mlp.fc2.lora_A",
+  "backbone.net.blocks.1.mlp.fc2.lora_B",
+  "backbone.net.blocks.10.attn.proj.lora_A",
+  "backbone.net.blocks.10.attn.proj.lora_B",
+  "backbone.net.blocks.10.attn.qkv.lora_A",
+  "backbone.net.blocks.10.attn.qkv.lora_B",
+  "backbone.net.blocks.10.mlp.fc1.lora_A",
+  "backbone.net.blocks.10.mlp.fc1.lora_B",
+  "backbone.net.blocks.10.mlp.fc2.lora_A",
+  "backbone.net.blocks.10.mlp.fc2.lora_B",
+  "backbone.net.blocks.11.attn.proj.lora_A",
+  "backbone.net.blocks.11.attn.proj.lora_B",
+  "backbone.net.blocks.11.attn.qkv.lora_A",
+  "backbone.net.blocks.11.attn.qkv.lora_B",
+  "backbone.net.blocks.11.mlp.fc1.lora_A",
+  "backbone.net.blocks.11.mlp.fc1.lora_B",
+  "backbone.net.blocks.11.mlp.fc2.lora_A",
+  "backbone.net.blocks.11.mlp.fc2.lora_B",
+  "backbone.net.blocks.12.attn.proj.lora_A",
+  "backbone.net.blocks.12.attn.proj.lora_B",
+  "backbone.net.blocks.12.attn.qkv.lora_A",
+  "backbone.net.blocks.12.attn.qkv.lora_B",
+  "backbone.net.blocks.12.mlp.fc1.lora_A",
+  "backbone.net.blocks.12.mlp.fc1.lora_B",
+  "backbone.net.blocks.12.mlp.fc2.lora_A",
+  "backbone.net.blocks.12.mlp.fc2.lora_B",
+  "backbone.net.blocks.13.attn.proj.lora_A",
+  "backbone.net.blocks.13.attn.proj.lora_B",
+  "backbone.net.blocks.13.attn.qkv.lora_A",
+  "backbone.net.blocks.13.attn.qkv.lora_B",
+  "backbone.net.blocks.13.mlp.fc1.lora_A",
+  "backbone.net.blocks.13.mlp.fc1.lora_B",
+  "backbone.net.blocks.13.mlp.fc2.lora_A",
+  "backbone.net.blocks.13.mlp.fc2.lora_B",
+  "backbone.net.blocks.14.attn.proj.lora_A",
+  "backbone.net.blocks.14.attn.proj.lora_B",
+  "backbone.net.blocks.14.attn.qkv.lora_A",
+  "backbone.net.blocks.14.attn.qkv.lora_B",
+  "backbone.net.blocks.14.mlp.fc1.lora_A",
+  "backbone.net.blocks.14.mlp.fc1.lora_B",
+  "backbone.net.blocks.14.mlp.fc2.lora_A",
+  "backbone.net.blocks.14.mlp.fc2.lora_B",
+  "backbone.net.blocks.15.attn.proj.lora_A",
+  "backbone.net.blocks.15.attn.proj.lora_B",
+  "backbone.net.blocks.15.attn.qkv.lora_A",
+  "backbone.net.blocks.15.attn.qkv.lora_B",
+  "backbone.net.blocks.15.mlp.fc1.lora_A",
+  "backbone.net.blocks.15.mlp.fc1.lora_B",
+  "backbone.net.blocks.15.mlp.fc2.lora_A",
+  "backbone.net.blocks.15.mlp.fc2.lora_B",
+  "backbone.net.blocks.16.attn.proj.lora_A",
+  "backbone.net.blocks.16.attn.proj.lora_B",
+  "backbone.net.blocks.16.attn.qkv.lora_A",
+  "backbone.net.blocks.16.attn.qkv.lora_B",
+  "backbone.net.blocks.16.mlp.fc1.lora_A",
+  "backbone.net.blocks.16.mlp.fc1.lora_B",
+  "backbone.net.blocks.16.mlp.fc2.lora_A",
+  "backbone.net.blocks.16.mlp.fc2.lora_B",
+  "backbone.net.blocks.17.attn.proj.lora_A",
+  "backbone.net.blocks.17.attn.proj.lora_B",
+  "backbone.net.blocks.17.attn.qkv.lora_A",
+  "backbone.net.blocks.17.attn.qkv.lora_B",
+  "backbone.net.blocks.17.mlp.fc1.lora_A",
+  "backbone.net.blocks.17.mlp.fc1.lora_B",
+  "backbone.net.blocks.17.mlp.fc2.lora_A",
+  "backbone.net.blocks.17.mlp.fc2.lora_B",
+  "backbone.net.blocks.18.attn.proj.lora_A",
+  "backbone.net.blocks.18.attn.proj.lora_B",
+  "backbone.net.blocks.18.attn.qkv.lora_A",
+  "backbone.net.blocks.18.attn.qkv.lora_B",
+  "backbone.net.blocks.18.mlp.fc1.lora_A",
+  "backbone.net.blocks.18.mlp.fc1.lora_B",
+  "backbone.net.blocks.18.mlp.fc2.lora_A",
+  "backbone.net.blocks.18.mlp.fc2.lora_B",
+  "backbone.net.blocks.19.attn.proj.lora_A",
+  "backbone.net.blocks.19.attn.proj.lora_B",
+  "backbone.net.blocks.19.attn.qkv.lora_A",
+  "backbone.net.blocks.19.attn.qkv.lora_B",
+  "backbone.net.blocks.19.mlp.fc1.lora_A",
+  "backbone.net.blocks.19.mlp.fc1.lora_B",
+  "backbone.net.blocks.19.mlp.fc2.lora_A",
+  "backbone.net.blocks.19.mlp.fc2.lora_B",
+  "backbone.net.blocks.2.attn.proj.lora_A",
+  "backbone.net.blocks.2.attn.proj.lora_B",
+  "backbone.net.blocks.2.attn.qkv.lora_A",
+  "backbone.net.blocks.2.attn.qkv.lora_B",
+  "backbone.net.blocks.2.mlp.fc1.lora_A",
+  "backbone.net.blocks.2.mlp.fc1.lora_B",
+  "backbone.net.blocks.2.mlp.fc2.lora_A",
+  "backbone.net.blocks.2.mlp.fc2.lora_B",
+  "backbone.net.blocks.20.attn.proj.lora_A",
+  "backbone.net.blocks.20.attn.proj.lora_B",
+  "backbone.net.blocks.20.attn.qkv.lora_A",
+  "backbone.net.blocks.20.attn.qkv.lora_B",
+  "backbone.net.blocks.20.mlp.fc1.lora_A",
+  "backbone.net.blocks.20.mlp.fc1.lora_B",
+  "backbone.net.blocks.20.mlp.fc2.lora_A",
+  "backbone.net.blocks.20.mlp.fc2.lora_B",
+  "backbone.net.blocks.21.attn.proj.lora_A",
+  "backbone.net.blocks.21.attn.proj.lora_B",
+  "backbone.net.blocks.21.attn.qkv.lora_A",
+  "backbone.net.blocks.21.attn.qkv.lora_B",
+  "backbone.net.blocks.21.mlp.fc1.lora_A",
+  "backbone.net.blocks.21.mlp.fc1.lora_B",
+  "backbone.net.blocks.21.mlp.fc2.lora_A",
+  "backbone.net.blocks.21.mlp.fc2.lora_B",
+  "backbone.net.blocks.22.attn.proj.lora_A",
+  "backbone.net.blocks.22.attn.proj.lora_B",
+  "backbone.net.blocks.22.attn.qkv.lora_A",
+  "backbone.net.blocks.22.attn.qkv.lora_B",
+  "backbone.net.blocks.22.mlp.fc1.lora_A",
+  "backbone.net.blocks.22.mlp.fc1.lora_B",
+  "backbone.net.blocks.22.mlp.fc2.lora_A",
+  "backbone.net.blocks.22.mlp.fc2.lora_B",
+  "backbone.net.blocks.23.attn.proj.lora_A",
+  "backbone.net.blocks.23.attn.proj.lora_B",
+  "backbone.net.blocks.23.attn.qkv.lora_A",
+  "backbone.net.blocks.23.attn.qkv.lora_B",
+  "backbone.net.blocks.23.mlp.fc1.lora_A",
+  "backbone.net.blocks.23.mlp.fc1.lora_B",
+  "backbone.net.blocks.23.mlp.fc2.lora_A",
+  "backbone.net.blocks.23.mlp.fc2.lora_B",
+  "backbone.net.blocks.3.attn.proj.lora_A",
+  "backbone.net.blocks.3.attn.proj.lora_B",
+  "backbone.net.blocks.3.attn.qkv.lora_A",
+  "backbone.net.blocks.3.attn.qkv.lora_B",
+  "backbone.net.blocks.3.mlp.fc1.lora_A",
+  "backbone.net.blocks.3.mlp.fc1.lora_B",
+  "backbone.net.blocks.3.mlp.fc2.lora_A",
+  "backbone.net.blocks.3.mlp.fc2.lora_B",
+  "backbone.net.blocks.4.attn.proj.lora_A",
+  "backbone.net.blocks.4.attn.proj.lora_B",
+  "backbone.net.blocks.4.attn.qkv.lora_A",
+  "backbone.net.blocks.4.attn.qkv.lora_B",
+  "backbone.net.blocks.4.mlp.fc1.lora_A",
+  "backbone.net.blocks.4.mlp.fc1.lora_B",
+  "backbone.net.blocks.4.mlp.fc2.lora_A",
+  "backbone.net.blocks.4.mlp.fc2.lora_B",
+  "backbone.net.blocks.5.attn.proj.lora_A",
+  "backbone.net.blocks.5.attn.proj.lora_B",
+  "backbone.net.blocks.5.attn.qkv.lora_A",
+  "backbone.net.blocks.5.attn.qkv.lora_B",
+  "backbone.net.blocks.5.mlp.fc1.lora_A",
+  "backbone.net.blocks.5.mlp.fc1.lora_B",
+  "backbone.net.blocks.5.mlp.fc2.lora_A",
+  "backbone.net.blocks.5.mlp.fc2.lora_B",
+  "backbone.net.blocks.6.attn.proj.lora_A",
+  "backbone.net.blocks.6.attn.proj.lora_B",
+  "backbone.net.blocks.6.attn.qkv.lora_A",
+  "backbone.net.blocks.6.attn.qkv.lora_B",
+  "backbone.net.blocks.6.mlp.fc1.lora_A",
+  "backbone.net.blocks.6.mlp.fc1.lora_B",
+  "backbone.net.blocks.6.mlp.fc2.lora_A",
+  "backbone.net.blocks.6.mlp.fc2.lora_B",
+  "backbone.net.blocks.7.attn.proj.lora_A",
+  "backbone.net.blocks.7.attn.proj.lora_B",
+  "backbone.net.blocks.7.attn.qkv.lora_A",
+  "backbone.net.blocks.7.attn.qkv.lora_B",
+  "backbone.net.blocks.7.mlp.fc1.lora_A",
+  "backbone.net.blocks.7.mlp.fc1.lora_B",
+  "backbone.net.blocks.7.mlp.fc2.lora_A",
+  "backbone.net.blocks.7.mlp.fc2.lora_B",
+  "backbone.net.blocks.8.attn.proj.lora_A",
+  "backbone.net.blocks.8.attn.proj.lora_B",
+  "backbone.net.blocks.8.attn.qkv.lora_A",
+  "backbone.net.blocks.8.attn.qkv.lora_B",
+  "backbone.net.blocks.8.mlp.fc1.lora_A",
+  "backbone.net.blocks.8.mlp.fc1.lora_B",
+  "backbone.net.blocks.8.mlp.fc2.lora_A",
+  "backbone.net.blocks.8.mlp.fc2.lora_B",
+  "backbone.net.blocks.9.attn.proj.lora_A",
+  "backbone.net.blocks.9.attn.proj.lora_B",
+  "backbone.net.blocks.9.attn.qkv.lora_A",
+  "backbone.net.blocks.9.attn.qkv.lora_B",
+  "backbone.net.blocks.9.mlp.fc1.lora_A",
+  "backbone.net.blocks.9.mlp.fc1.lora_B",
+  "backbone.net.blocks.9.mlp.fc2.lora_A",
+  "backbone.net.blocks.9.mlp.fc2.lora_B",
+  "linear_head.1.bias",
+  "linear_head.1.weight",
+  "linear_head.2.bias",
+  "linear_head.2.weight",
+  "linear_head.5.bias",
+  "linear_head.5.weight",
+  "proj.0.bias",
+  "proj.0.weight",
+  "proj.1.bias",
+  "proj.1.weight",
+  "temporal.blocks.0.mixer.A_log",
+  "temporal.blocks.0.mixer.conv1d.bias",
+  "temporal.blocks.0.mixer.conv1d.weight",
+  "temporal.blocks.0.mixer.dt_proj.bias",
+  "temporal.blocks.0.mixer.dt_proj.weight",
+  "temporal.blocks.0.mixer.in_proj.weight",
+  "temporal.blocks.0.mixer.out_proj.weight",
+  "temporal.blocks.0.mixer.x_proj.weight",
+  "temporal.blocks.0.norm.bias",
+  "temporal.blocks.0.norm.weight",
+  "temporal.blocks.1.mixer.A_log",
+  "temporal.blocks.1.mixer.conv1d.bias",
+  "temporal.blocks.1.mixer.conv1d.weight",
+  "temporal.blocks.1.mixer.dt_proj.bias",
+  "temporal.blocks.1.mixer.dt_proj.weight",
+  "temporal.blocks.1.mixer.in_proj.weight",
+  "temporal.blocks.1.mixer.out_proj.weight",
+  "temporal.blocks.1.mixer.x_proj.weight",
+  "temporal.blocks.1.norm.bias",
+  "temporal.blocks.1.norm.weight",
+  "temporal.blocks.2.mixer.A_log",
+  "temporal.blocks.2.mixer.conv1d.bias",
+  "temporal.blocks.2.mixer.conv1d.weight",
+  "temporal.blocks.2.mixer.dt_proj.bias",
+  "temporal.blocks.2.mixer.dt_proj.weight",
+  "temporal.blocks.2.mixer.in_proj.weight",
+  "temporal.blocks.2.mixer.out_proj.weight",
+  "temporal.blocks.2.mixer.x_proj.weight",
+  "temporal.blocks.2.norm.bias",
+  "temporal.blocks.2.norm.weight",
+  "temporal.visual_norm.bias",
+  "temporal.visual_norm.weight"
+ ]
+}

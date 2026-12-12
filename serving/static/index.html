@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0e13" media="(prefers-color-scheme: dark)">
+  <title>AU-MambaFER Demo</title>
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AU-MambaFER">
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>AU-MambaFER · Demo</div>
+    <div class="lab">
+      <img src="/static/assets/cihci.png" alt="" width="22" height="22">
+      <img src="/static/assets/ntust.png" alt="" width="22" height="22">
+      <span>CI-HCI Lab · NTUST</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Dynamic <span class="grad">Facial</span> Expression <span class="grad">Recognition</span></h1>
+    <p class="mono sub">CLIP ViT-L/14 + LoRA · Mamba (S6) temporal block · FACS action-unit prototypes · research prototype</p>
+  </section>
+
+  <main id="app">
+    <section id="consent" class="card consent" aria-labelledby="consent-title">
+      <h2 id="consent-title" tabindex="-1">Before you start</h2>
+      <ul>
+        <li>Camera frames and uploaded videos are sent to this server only to compute a prediction. They are held in memory for a few seconds and are not stored or logged.</li>
+        <li>The model labels visible facial movement in short clips. It does not read feelings, honesty, or intent.</li>
+        <li>Accuracy is limited: 67.6&nbsp;% average recall on one DFEW test fold (model chosen on validation data, tested once), lower for Disgust and Fear. Do not use it for decisions about people.</li>
+      </ul>
+      <button id="accept" type="button" class="primary">I understand, continue</button>
+    </section>
+
+    <div id="workspace" class="grid" hidden>
+      <section class="card" aria-labelledby="input-title">
+        <div class="card-head">
+          <h2 id="input-title" class="label">Input source</h2>
+        </div>
+        <div class="model-field">
+          <label for="model">Model</label>
+          <select id="model" aria-describedby="model-note">
+            <option value="main">AU-MambaFER v2 · DFEW (main model)</option>
+          </select>
+          <p id="model-note" class="small">AU-MambaFER v2 trained on DFEW fold 1. Supports “Why this prediction?”.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Input source">
+          <button id="tab-camera" role="tab" aria-selected="true" aria-controls="pane-camera" type="button">Camera</button>
+          <button id="tab-file" role="tab" aria-selected="false" aria-controls="pane-file" type="button" tabindex="-1">File</button>
+        </div>
+
+        <div id="pane-camera" role="tabpanel" aria-labelledby="tab-camera">
+          <div id="stage" class="stage">
+            <video id="video" playsinline muted autoplay aria-label="Your camera preview"></video>
+            <p class="stage-hint mono">Camera is off</p>
+          </div>
+          <div class="row">
+            <button id="cam-start" type="button" class="primary">Start camera</button>
+            <button id="cam-stop" type="button" class="secondary" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div id="pane-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+          <label id="drop" class="drop">
+            <input id="file" type="file" accept="video/*">
+            <span id="drop-text">Choose or drop a short video with one face (up to 30&nbsp;MB)</span>
+          </label>
+          <label class="check"><input id="want-explain" type="checkbox" checked> Explain the prediction</label>
+          <button id="run" type="button" class="primary" disabled>Run inference</button>
+        </div>
+
+        <p class="status mono"><span id="status-dot" class="sdot" aria-hidden="true"></span><span id="status" role="status" aria-live="polite">Checking the model…</span></p>
+      </section>
+
+      <section class="card" aria-labelledby="emotion-title">
+        <h2 id="emotion-title" class="label">Current emotion</h2>
+        <div id="emotion" class="emotion" aria-live="polite" aria-atomic="true">
+          <div id="emoji" class="emoji" aria-hidden="true">·</div>
+          <div id="emotion-label" class="emotion-label">Waiting for a clip</div>
+          <div id="emotion-meta" class="mono small"></div>
+        </div>
+        <ul id="bars" class="bars" aria-label="Probability per emotion"></ul>
+      </section>
+
+      <section class="card wide" aria-labelledby="timeline-title">
+        <div class="card-head">
+          <h2 id="timeline-title">Expression timeline</h2>
+          <span id="overall" class="pill mono" hidden></span>
+        </div>
+        <p id="timeline-meta" class="mono small">Camera: the latest predictions over time. Video: one prediction per 2-second segment; select a segment to see its scores.</p>
+        <div id="timeline" class="timeline" role="group" aria-label="Predicted emotion per segment"></div>
+        <ul id="legend" class="legend" aria-hidden="true"></ul>
+      </section>
+
+      <section class="card wide" aria-labelledby="why-title">
+        <div class="card-head">
+          <h2 id="why-title">Why this prediction?</h2>
+          <button id="explain-live" type="button" class="secondary" disabled>Explain current clip</button>
+        </div>
+        <p id="explain-hint" class="small">Shows where on the face the model looked and which facial action units (FACS) act in those regions. Camera: press the button. Video: tick “Explain the prediction”.</p>
+        <div id="explain" class="explain" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>AU-MambaFER research prototype · CI-HCI Lab, National Taiwan University of Science and Technology. Main model: AU-MambaFER v2, DFEW fold 1 checkpoint. The AU-MambaFER v1 options are the best checkpoint per dataset, listed in serving/v1_models.json. Results and limits are described in the model card of the code repository.</p>
+  </footer>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

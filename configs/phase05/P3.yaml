@@ -1,0 +1,16 @@
+# Phase 0.5 P3: S6, block residual gain 10; temporal lr 1x LoRA
+_base_: ../phase1/phase1_base.yaml
+model:
+  temporal:
+    scan: torch
+    init: default
+    res_gain: 10.0
+optim:
+  temporal_lr: 0.0001
+dataset_overrides:
+  dfew:
+    train:
+      epochs: 3
+telemetry:
+  every: 50
+  probe_every: 500

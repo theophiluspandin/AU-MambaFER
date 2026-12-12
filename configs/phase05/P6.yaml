@@ -1,0 +1,15 @@
+# Phase 0.5 P6: thesis-v1 SSM, Mamba-style init; temporal lr 1x LoRA
+_base_: ../phase1/phase1_base.yaml
+model:
+  temporal:
+    scan: simple_v1
+    init: alt
+optim:
+  temporal_lr: 0.0001
+dataset_overrides:
+  dfew:
+    train:
+      epochs: 3
+telemetry:
+  every: 50
+  probe_every: 500

@@ -1,0 +1,10 @@
+# Phase 1 T1_m10: no temporal block (mamba_layers 0); temporal lr 10x LoRA
+_base_: phase1_base.yaml
+optim:
+  temporal_lr: 0.001
+telemetry:
+  every: 50
+  probe_every: 500
+model:
+  temporal:
+    mamba_layers: 0

@@ -1,0 +1,10 @@
+# Final configuration (PLANS/DECISIONS.md D34), frozen 2026-10-28 from validation evidence only:
+# pilot.yaml (D20 rates, D22 dropout) + no minority oversampler (A7a, DFEW fold-1 val 69.2 / 75.4,
+# = thesis-v1; eNTERFACE05 v1 vs v2 tie). CB-focal class weights (D8) are kept.
+_base_: pilot.yaml
+
+imbalance:
+  sampler_boost: 1.0  # D34: the x5 oversampler over-predicted Fear / Disgust on DFEW validation
+
+dataset_overrides:  # DFEW keeps the limits A7a was validated with (doc 05 §3.2)
+  dfew: {train: {epochs: 30, early_stop: {patience: 10}}}

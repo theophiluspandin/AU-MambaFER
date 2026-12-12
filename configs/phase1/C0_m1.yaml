@@ -1,0 +1,7 @@
+# Phase 1 C0_m1: S6 + LN + dropout, AU prior (control); temporal lr 1x LoRA
+_base_: phase1_base.yaml
+optim:
+  temporal_lr: 0.0001
+telemetry:
+  every: 50
+  probe_every: 500

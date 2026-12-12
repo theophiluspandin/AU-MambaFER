@@ -1,0 +1,16 @@
+# Phase 0.5 P5: thesis-v1 SSM, dt factor 1 instead of 0.1; temporal lr 1x LoRA
+_base_: ../phase1/phase1_base.yaml
+model:
+  temporal:
+    scan: simple_v1
+    init: default
+    dt_scale: 1.0
+optim:
+  temporal_lr: 0.0001
+dataset_overrides:
+  dfew:
+    train:
+      epochs: 3
+telemetry:
+  every: 50
+  probe_every: 500
